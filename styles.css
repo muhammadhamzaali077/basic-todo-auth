@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #eef2ff;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+}
+
+.todo-app {
+  width: min(92%, 460px);
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(31, 41, 55, 0.12);
+}
+
+h1 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.auth-tabs {
+  display: flex;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.tab {
+  flex: 1;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tab.active {
+  border-bottom: 3px solid #4f46e5;
+  color: #4f46e5;
+  font-weight: bold;
+}
+
+#auth-form {
+  display: grid;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.error {
+  min-height: 20px;
+  color: #b91c1c;
+  text-align: center;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  margin: 0;
+}
+
+.app-header div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#logout-button {
+  padding: 7px 10px;
+  background: #475569;
+  font-size: 14px;
+}
+
+.todo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.todo-item span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.todo-item.completed span {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.todo-item input {
+  width: 18px;
+  height: 18px;
+}
+
+.delete-button {
+  padding: 6px 9px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.empty-message {
+  margin: 20px 0 0;
+  text-align: center;
+  color: #64748b;
+}

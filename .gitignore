@@ -1,0 +1,4 @@
+todo-app.db
+todo-app.db-*
+*.cookies
+node_modules/

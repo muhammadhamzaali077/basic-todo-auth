@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Todo App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="todo-app">
+    <section id="auth-section">
+      <h1>Secure Todo App</h1>
+      <div class="auth-tabs">
+        <button id="login-tab" class="tab active" type="button">Log in</button>
+        <button id="register-tab" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <input id="username" type="text" placeholder="Username" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Password" minlength="8" autocomplete="current-password" required>
+        <button id="auth-submit" type="submit">Log in</button>
+      </form>
+      <p id="auth-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="todos-section" hidden>
+      <header class="app-header">
+        <h1>My Todos</h1>
+        <div>
+          <span id="username-label"></span>
+          <button id="logout-button" type="button">Log out</button>
+        </div>
+      </header>
+
+      <form id="todo-form" class="todo-form">
+        <input id="todo-input" type="text" placeholder="Add a new task..." aria-label="New task" autocomplete="off" required>
+        <button type="submit">Add</button>
+      </form>
+
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      <p id="empty-message" class="empty-message">No tasks yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
