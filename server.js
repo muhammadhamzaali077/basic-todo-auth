@@ -6,7 +6,16 @@ const { DatabaseSync } = require("node:sqlite");
 
 const root = __dirname;
 const port = Number(process.env.PORT) || 3000;
-const db = new DatabaseSync(path.join(root, "todo-app.db"));
+const bundledDbPath = path.join(root, "todo-app.db");
+const dbPath = process.env.VERCEL
+  ? path.join("/tmp", "todo-app.db")
+  : bundledDbPath;
+
+if (process.env.VERCEL && !fs.existsSync(dbPath) && fs.existsSync(bundledDbPath)) {
+  fs.copyFileSync(bundledDbPath, dbPath);
+}
+
+const db = new DatabaseSync(dbPath);
 
 db.exec(`
   PRAGMA foreign_keys = ON;
@@ -201,4 +210,8 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(port, () => console.log(`Todo app running at http://localhost:${port}`));
+if (require.main === module) {
+  server.listen(port, () => console.log(`Todo app running at http://localhost:${port}`));
+}
+
+module.exports = server;

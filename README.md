@@ -20,4 +20,6 @@ npm start
 
 Open http://localhost:3000.
 
-The SQLite database is stored locally in `todo-app.db` and is intentionally excluded from Git.
+The SQLite database is stored in `todo-app.db`. On Vercel, the bundled database is copied to
+writable `/tmp` storage; that storage can be reset between deployments or isolated instances.
+Use hosted database storage for durable multi-instance production data.
