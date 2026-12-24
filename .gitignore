@@ -1,3 +1,4 @@
 todo-app.db-*
 *.cookies
 node_modules/
+.vercel
